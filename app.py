@@ -2,7 +2,7 @@ from flask import Flask, jsonify, request, send_from_directory
 from database import init_db, get_all_memos, get_memo, create_memo, update_memo, delete_memo
 
 app = Flask(__name__)
-# 勝手に追加
+# jsonifyが日本語をエスケープせずにJSONを返すようにする(ステップにはない)
 app.json.ensure_ascii = False
 
 # アプリ起動時にDBを初期化
@@ -85,8 +85,6 @@ def api_delete_memo(id):
     
     delete_memo(id)
     return jsonify({"message": f"メモ（ID:{id}）を削除しました"})
-
-    
 
 if __name__ == "__main__":
     app.run(debug=True)
